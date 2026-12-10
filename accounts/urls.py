@@ -4,6 +4,7 @@ from .views import (
     AdminDashboardAPIView,
     AdminStudentListAPIView,
     AdminStudentDetailAPIView,
+    CurrentUserAPIView
 )
 
 urlpatterns = [
@@ -17,4 +18,5 @@ urlpatterns = [
         "admin/students/<int:pk>/",
         AdminStudentDetailAPIView.as_view()
     ),
+    path("me/", CurrentUserAPIView.as_view(), name="current-user"),
 ]

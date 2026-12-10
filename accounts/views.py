@@ -140,3 +140,23 @@ class AdminDashboardAPIView(APIView):
 
             "recent_applications" : recent_data,
         })
+
+
+class CurrentUserAPIView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        user = request.user
+
+        return Response({
+            "id" : user.id,
+            "username": user.username,
+            "first_name": user.first_name,
+            "last_name" : user.last_name,
+            "email" : user.email,
+            "is_staff" : user.is_staff,
+            "is_superuser" : user.is_superuser,
+        })
+
+
+        
